@@ -9,7 +9,6 @@ import json
 import shutil
 from typing import Dict, List, Any
 from mcp.server import Server
-from mcp.server.models import InitializationOptions
 import mcp.server.stdio
 import mcp.types as types
 
@@ -147,14 +146,7 @@ async def main():
         await server.run(
             read_stream,
             write_stream,
-            InitializationOptions(
-                server_name="mosint-osint",
-                server_version="1.0.0",
-                capabilities=server.get_capabilities(
-                    notification_options=None,
-                    experimental_capabilities=None,
-                ),
-            ),
+            server.create_initialization_options(),
         )
 
 if __name__ == "__main__":

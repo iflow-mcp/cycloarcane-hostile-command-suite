@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_cycloarcane-hostile-command-suite"
+version = "0.1.0"
+description = "Intelligent OSINT investigation system with MCP tools"
+readme = "README.md"
+license = {text = "PolyForm Noncommercial License 1.0.0"}
+authors = [
+    {name = "cycloarcane", email = "cycloarkane@gmail.com"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "License :: Other/Proprietary License",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32.3",
+    "rich>=14.0.0",
+    "pyyaml>=6.0.2",
+    "mcp>=1.7.1",
+    "beautifulsoup4>=4.12.3",
+    "duckduckgo-search>=7.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+hcs = "HCSO:main"
+
+[project.urls]
+Homepage = "https://github.com/cycloarcane/Hostile-Command-Suite"
+Repository = "https://github.com/cycloarcane/Hostile-Command-Suite"
+Issues = "https://github.com/cycloarcane/Hostile-Command-Suite/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_tools*"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+"mcp_tools" = ["*.py"]
